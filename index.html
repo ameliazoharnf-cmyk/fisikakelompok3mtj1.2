@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Edukasi Kesetimbangan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Press Start 2P', cursive;
+    background: linear-gradient(#5c94fc, #b2d9ff);
+}
+
+/* HEADER */
+header{
+    text-align:center;
+    color:white;
+    padding:15px;
+    text-shadow:3px 3px black;
+}
+
+.subjudul{
+    font-family:'Poppins', sans-serif;
+    font-size:18px;
+    text-shadow:2px 2px black;
+}
+
+/* BUTTON */
+button{
+    font-family:'Press Start 2P';
+    padding:8px;
+    margin:6px;
+    background:#ffcc00;
+    border:4px solid black;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ff9900;
+    transform:scale(1.05);
+}
+
+.container{
+    text-align:center;
+}
+
+/* SCENE */
+.scene{
+    position:relative;
+    width:100%;
+    height:380px;
+    margin-top:20px;
+    overflow:hidden;
+    background:#87ceeb;
+}
+
+/* ROAD */
+.road{
+    position:absolute;
+    bottom:0;
+    width:200%;
+    height:80px;
+    background:#333;
+}
+
+.line{
+    position:absolute;
+    top:35px;
+    width:100%;
+    height:10px;
+    background: repeating-linear-gradient(
+        to right,
+        yellow 0px,
+        yellow 40px,
+        transparent 40px,
+        transparent 80px
+    );
+}
+
+@keyframes roadMove{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+}
+
+.moveRoad{
+    animation:roadMove 2s linear infinite;
+}
+
+/* CAR */
+.car{
+    position:absolute;
+    bottom:80px;
+    left:40%;
+    z-index:5;
+}
+
+.car-body{
+    width:100px;
+    height:50px;
+    background:red;
+    border:4px solid black;
+}
+
+.wheel{
+    width:25px;
+    height:25px;
+    background:black;
+    border-radius:50%;
+    position:absolute;
+    bottom:-15px;
+}
+
+.wheel.left{ left:10px;}
+.wheel.right{ right:10px;}
+
+@keyframes spin{
+    from{ transform:rotate(0deg);}
+    to{ transform:rotate(360deg);}
+}
+
+.spin{
+    animation:spin 0.5s linear infinite;
+}
+
+/* TANJAKAN */
+.slope{
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:200px;
+    background:#444;
+    transform:skewY(-10deg);
+    transform-origin:bottom left;
+}
+
+.car-up{
+    position:absolute;
+    bottom:120px;
+    left:10%;
+    transform:rotate(-10deg);
+    animation:naik 4s linear forwards;
+}
+
+@keyframes naik{
+    from{ left:10%; bottom:120px; }
+    to{ left:60%; bottom:200px; }
+}
+
+/* TRUCK */
+.truck{
+    position:absolute;
+    bottom:80px;
+    left:35%;
+    transition:0.4s;
+}
+
+.truck-body{
+    width:150px;
+    height:60px;
+    background:blue;
+    border:4px solid black;
+    position:relative;
+}
+
+.cargo{
+    width:40px;
+    height:40px;
+    background:brown;
+    position:absolute;
+    top:-40px;
+    left:55px;
+    border:3px solid black;
+    transition:0.5s;
+}
+
+/* Slider */
+.slider-container{
+    font-family:'Poppins', sans-serif;
+    margin-top:10px;
+}
+
+.status{
+    font-family:'Poppins', sans-serif;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+/* Materi */
+.materi{
+    position:absolute;
+    top:10px;
+    left:50%;
+    transform:translateX(-50%);
+    width:85%;
+    max-width:700px;
+    background:white;
+    border:5px solid black;
+    padding:20px;
+    font-family:'Poppins', sans-serif;
+    display:none;
+    z-index:10;
+    max-height:300px;
+    overflow-y:auto;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎮 Dunia Kesetimbangan Fisika 🎮</h1>
+<div class="subjudul">KELOMPOK 3 MTJ 1.2</div>
+</header>
+
+<div class="container">
+<button onclick="materi()">📘 Materi Lengkap</button>
+<button onclick="mobil()">🚗 Mobil Stabil</button>
+<button onclick="tanjakan()">🏔 Mobil di Tanjakan</button>
+<button onclick="truk()">🚚 Truk Interaktif</button>
+</div>
+
+<div class="scene" id="scene"></div>
+
+<div class="materi" id="materiBox">
+<h2>Materi Kesetimbangan Fisika</h2>
+
+<p><b>1. Kesetimbangan Translasi</b><br>
+Terjadi ketika jumlah seluruh gaya yang bekerja pada benda sama dengan nol (ΣF = 0). 
+Artinya benda tidak mengalami percepatan dan tetap diam atau bergerak dengan kecepatan konstan.</p>
+
+<p><b>2. Kesetimbangan Rotasi</b><br>
+Terjadi ketika jumlah seluruh momen gaya (torsi) terhadap suatu titik sama dengan nol (Στ = 0).
+Jika tidak nol, benda akan berputar atau miring.</p>
+
+<p><b>Penerapan pada Transportasi:</b><br>
+• Mobil stabil jika gaya berat dan gaya normal seimbang.<br>
+• Saat di tanjakan, berat mobil diuraikan menjadi mg sinθ dan mg cosθ.<br>
+• Truk dengan muatan tidak merata menyebabkan momen gaya tidak nol sehingga berisiko terguling.<br>
+• Jalan dibuat sedikit miring agar air mengalir tetapi tetap menjaga stabilitas kendaraan.<br>
+• Pagar pengaman memberikan gaya reaksi seimbang terhadap benturan kendaraan.</p>
+
+<button onclick="tutupMateri()">Tutup</button>
+</div>
+
+<script>
+
+function resetScene(){
+    document.getElementById("scene").innerHTML="";
+}
+
+function buatJalan(){
+    return `
+    <div class="road moveRoad">
+        <div class="line"></div>
+    </div>
+    `;
+}
+
+function materi(){
+    document.getElementById("materiBox").style.display="block";
+}
+
+function tutupMateri(){
+    document.getElementById("materiBox").style.display="none";
+}
+
+/* MOBIL STABIL */
+function mobil(){
+    resetScene();
+    document.getElementById("scene").innerHTML =
+    buatJalan() +
+    `<div class="car">
+        <div class="car-body"></div>
+        <div class="wheel left spin"></div>
+        <div class="wheel right spin"></div>
+    </div>`;
+}
+
+/* MOBIL DI TANJAKAN */
+function tanjakan(){
+    resetScene();
+    document.getElementById("scene").innerHTML =
+    `<div class="slope"></div>
+     <div class="car-up">
+        <div class="car-body"></div>
+        <div class="wheel left spin"></div>
+        <div class="wheel right spin"></div>
+     </div>`;
+}
+
+/* TRUK INTERAKTIF */
+function truk(){
+    resetScene();
+    document.getElementById("scene").innerHTML =
+    buatJalan() +
+    `<div class="truck" id="truck">
+        <div class="truck-body">
+            <div class="cargo" id="cargo"></div>
+        </div>
+        <div class="wheel left spin"></div>
+        <div class="wheel right spin"></div>
+    </div>
+
+    <div class="slider-container">
+        <p>Atur Posisi Muatan:</p>
+        <input type="range" min="20" max="100" value="55" id="posisiSlider">
+
+        <p>Atur Massa Muatan (kg):</p>
+        <input type="range" min="100" max="1000" value="300" step="50" id="massaSlider">
+        <p id="massaText">Massa: 300 kg</p>
+
+        <div class="status" id="statusText">Status: Stabil</div>
+    </div>`;
+
+    const posisiSlider = document.getElementById("posisiSlider");
+    const massaSlider = document.getElementById("massaSlider");
+    const cargo = document.getElementById("cargo");
+    const truck = document.getElementById("truck");
+    const statusText = document.getElementById("statusText");
+    const massaText = document.getElementById("massaText");
+
+    function updateFisik(){
+        let posisi = parseInt(posisiSlider.value);
+        let massa = parseInt(massaSlider.value);
+
+        cargo.style.left = posisi + "px";
+        massaText.innerHTML = "Massa: " + massa + " kg";
+
+        let jarak = Math.abs(posisi - 60);
+        let torsi = jarak * massa;
+
+        if(torsi < 15000){
+            truck.style.transform = "rotate(0deg)";
+            statusText.innerHTML = "🟢 Stabil (Στ = 0)";
+            statusText.style.color = "green";
+        }
+        else if(torsi < 30000){
+            truck.style.transform = "rotate(8deg)";
+            statusText.innerHTML = "🟡 Mulai Miring (Στ ≠ 0)";
+            statusText.style.color = "orange";
+        }
+        else{
+            truck.style.transform = "rotate(20deg)";
+            statusText.innerHTML = "🔴 Hampir Terbalik!";
+            statusText.style.color = "red";
+        }
+    }
+
+    posisiSlider.oninput = updateFisik;
+    massaSlider.oninput = updateFisik;
+
+    updateFisik();
+}
+
+</script>
+
+</body>
+</html>
